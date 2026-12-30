@@ -8,6 +8,34 @@ use Uspdev\Replicado\Pessoa as PessoaReplicado;
 class Pessoa extends PessoaReplicado
 {
     /**
+     * Lista o histórico funcional da pessoa.
+     *
+     * O método só existe em versões mais novas da biblioteca replicado
+     * (nas atuais é despachado via __callStatic). Em instalações com a
+     * biblioteca desatualizada a chamada direta na view quebrava a tela
+     * de detalhes com "Call to undefined method
+     * Uspdev\Replicado\Pessoa::listarHistoricoFuncional()" (issue #138).
+     * Retornar vazio nesse caso preserva a tela, exibindo o histórico
+     * como "-" até a biblioteca ser atualizada.
+     *
+     * @param Int $codpes
+     * @return Array
+     */
+    public static function listarHistoricoFuncional(int $codpes)
+    {
+        try {
+            return PessoaReplicado::listarHistoricoFuncional($codpes);
+        } catch (\BadMethodCallException | \Error $e) {
+            // Só a ausência do método na biblioteca vira histórico vazio;
+            // qualquer outro erro continua aparecendo.
+            if (!str_contains($e->getMessage(), 'listarHistoricoFuncional')) {
+                throw $e;
+            }
+            return [];
+        }
+    }
+
+    /**
      * Retorna os vinculos encerrados de VINCULOPESSOAUSP e respectivo setor
      *
      * Talvez precise limitar por unidade
