@@ -175,7 +175,7 @@
             <div class="col my-2">
               <div class="font-weight-bold">Histórico funcional</div>
               <ul class="list-group">
-                @forelse(\Uspdev\Replicado\Pessoa::listarHistoricoFuncional($pessoa->codpes) as $historico)
+                @forelse(\App\Replicado\Pessoa::listarHistoricoFuncional($pessoa->codpes) as $historico)
                   <li class="list-group-item list-group-item-action py-1">
                     {{ $historico['nomfnc'] }} | {{ $historico['nomset'] }} ({{ $historico['nomabvset'] }}) <br />
                     Período: {{ Carbon\Carbon::parse($historico['dtainisitfun'])->format('d/m/Y') }} a
